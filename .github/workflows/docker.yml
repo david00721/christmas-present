@@ -1,0 +1,29 @@
+name: Docker
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build image
+        run: docker build -t karacsonyi-ajandek:ci .
+      - name: Check homepage
+        shell: bash
+        run: |
+          docker run -d --name ajandek-ci -p 127.0.0.1:8080:80 karacsonyi-ajandek:ci
+          trap 'docker rm -f ajandek-ci >/dev/null' EXIT
+          for attempt in {1..20}; do
+            status=$(curl -s --max-time 2 -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/ || true)
+            if [ "$status" = "200" ]; then
+              echo "Homepage returned HTTP 200"
+              exit 0
+            fi
+            sleep 1
+          done
+          docker logs ajandek-ci
+          exit 1
