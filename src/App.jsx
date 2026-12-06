@@ -13,6 +13,53 @@ function PersonalMessage() {
   );
 }
 
+const experiences = [
+  {
+    id: "wellness",
+    title: "Wellness",
+    description:
+      "Meleg víz, lassú reggelek és egy kis csend. Hol esne jól együtt megpihennetek?",
+  },
+  {
+    id: "utazas",
+    title: "Utazás",
+    description:
+      "Barangoljatok egy új helyen, vagy térjetek vissza oda, ahová régóta vágytok.",
+  },
+];
+
+function Experiences() {
+  const [expanded, setExpanded] = useState(null);
+  return (
+    <section className="experiences" aria-labelledby="experiences-title">
+      <h2 id="experiences-title">Mire használhatjátok?</h2>
+      {experiences.map(({ id, title, description }) => {
+        const open = expanded === id;
+        return (
+          <div className="experience" key={id}>
+            <button
+              type="button"
+              aria-expanded={open}
+              aria-controls={id}
+              onClick={() => setExpanded(open ? null : id)}
+            >
+              {title}
+              <span aria-hidden="true" className="plus">
+                +
+              </span>
+            </button>
+            <div id={id} className="experience-panel" aria-hidden={!open}>
+              <div>
+                <p>{description}</p>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </section>
+  );
+}
+
 function GiftCard() {
   const heading = useRef(null);
   useEffect(() => {
@@ -25,15 +72,17 @@ function GiftCard() {
         <h1 ref={heading} tabIndex={-1}>
           Egy utazás vagy néhány nap pihenés
         </h1>
-        <p>
-          Ez a karácsonyi ajándékutalvány egy utazásra vagy néhány nap pihenésre
-          szól. A helyszínt és az időpontot ti választjátok.
-        </p>
+        <p>A helyszínt és az időpontot ti választjátok.</p>
+        <div className="value-band">
+          <span>Kettőtök közös ajándéka</span>
+          <strong>50 000 Ft</strong>
+        </div>
       </header>
       <div className="divider" aria-hidden="true">
         <i />
       </div>
       <PersonalMessage />
+      <Experiences />
     </article>
   );
 }
