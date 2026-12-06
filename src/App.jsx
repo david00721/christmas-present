@@ -8,7 +8,7 @@ function PersonalMessage() {
         Idén egy kis közös időt szeretnénk ajándékozni nektek. Reméljük, jólesik
         majd kiszakadni a hétköznapokból, és együtt tölteni pár szép napot.
       </p>
-      <p className="signature">Szeretettel, Dávid és Alíz</p>
+      <p className="signature">Szeretettel, Dávid, Alíz és Mangó</p>
     </div>
   );
 }
