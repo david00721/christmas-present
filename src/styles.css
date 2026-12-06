@@ -90,3 +90,115 @@ h1 {
   font-size: 1.35rem;
   font-style: italic;
 }
+
+.wrapping {
+  color: #fff8ec;
+  text-align: center;
+}
+.wrapping .holiday {
+  color: #e4c997;
+}
+.unwrap {
+  display: inline-grid;
+  justify-items: center;
+  gap: 30px;
+  padding: 48px 20px 10px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.unwrap:focus-visible {
+  outline: 2px solid #e4c997;
+  outline-offset: 6px;
+}
+.unwrap-label {
+  border: 1px solid #bfaa7a;
+  border-radius: 2rem;
+  padding: 8px 22px;
+}
+.parcel {
+  --ribbon: linear-gradient(to right, #af8547, #f3d9a1 48%, #bd965c);
+  position: relative;
+  width: 164px;
+  height: 110px;
+  border-radius: 2px;
+  background:
+    var(--ribbon) center / 26px 100% no-repeat,
+    repeating-linear-gradient(45deg, transparent 0 8px, #ffffff12 8px 9px),
+    linear-gradient(110deg, #af4947, #742a34);
+  box-shadow: 0 14px 18px -8px #081c19;
+}
+.lid {
+  position: absolute;
+  inset: -5px -5px auto;
+  height: 28px;
+  background:
+    var(--ribbon) center / 26px 100% no-repeat,
+    linear-gradient(100deg, #bd5550, #88303a);
+  box-shadow: 0 3px 4px #40202255;
+}
+.lid i::before,
+.lid i::after {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  width: 41px;
+  height: 21px;
+  border: 5px solid #e2bd80;
+}
+.lid i::before {
+  right: 50%;
+  border-radius: 90% 90% 0 90%;
+  transform: skewY(16deg);
+}
+.lid i::after {
+  left: 50%;
+  border-radius: 90% 90% 90% 0;
+  transform: skewY(-16deg);
+}
+.wrapping[data-phase="opening"] {
+  animation: unwrap-away 850ms both;
+}
+.wrapping[data-phase="opening"] .lid {
+  animation: lift-lid 680ms ease-in-out both;
+}
+.card {
+  animation: reveal-card 400ms ease-out both;
+}
+.card h1:focus {
+  outline: none;
+}
+@keyframes lift-lid {
+  25% {
+    transform: translateY(3px) rotate(2deg);
+  }
+  to {
+    transform: translate(-13px, -45px) rotate(-13deg);
+  }
+}
+@keyframes unwrap-away {
+  0%,
+  65% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes reveal-card {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+  }
+  .wrapping[data-phase="opening"],
+  .wrapping[data-phase="opening"] .lid {
+    animation-duration: 1ms;
+  }
+}
