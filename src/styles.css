@@ -1,0 +1,61 @@
+:root {
+  color: #182e28;
+  background: #102e28;
+  font: 400 100%/1.6 system-ui, sans-serif;
+  --gold: #b89453;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(20px, 5vw, 72px) 16px;
+  background: radial-gradient(ellipse at 30% 10%, #21463a, transparent 70%);
+}
+.card {
+  width: min(100%, 640px);
+  padding: clamp(30px, 6vw, 64px) clamp(24px, 6vw, 64px);
+  background: #fff8ec;
+  outline: 1px solid var(--gold);
+  outline-offset: -9px;
+  box-shadow: 0 16px 48px #071a164d;
+  font-size: 1.0625rem;
+}
+header { text-align: center; }
+p { margin: 0; }
+.holiday {
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.18em;
+}
+h1, .greeting, .signature { font-family: Georgia, serif; }
+h1 {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  line-height: 1.06;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  margin: 0.45em 0;
+}
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: clamp(24px, 4vw, 40px) 0;
+}
+.divider::before, .divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--gold);
+}
+.divider i {
+  width: 16px;
+  height: 22px;
+  background: var(--gold);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+.greeting { font-size: 1.35rem; margin-bottom: 0.4em; }
+.signature { margin-top: 1em; font-size: 1.35rem; font-style: italic; }
