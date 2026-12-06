@@ -24,12 +24,18 @@ function GiftCard() {
           szól. A helyszínt és az időpontot ti választjátok.
         </p>
       </header>
-      <div className="divider" aria-hidden="true"><i /></div>
+      <div className="divider" aria-hidden="true">
+        <i />
+      </div>
       <PersonalMessage />
     </article>
   );
 }
 
 export function App() {
-  return <main><GiftCard /></main>;
+  return (
+    <main>
+      <GiftCard />
+    </main>
+  );
 }
