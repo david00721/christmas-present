@@ -1,4 +1,10 @@
 #!/bin/sh
 set -e
+
+if ! command -v npm >/dev/null 2>&1; then
+  exec docker run --rm --user "$(id -u):$(id -g)" \
+    --volume "$PWD:/app:ro" --workdir /app node:24-alpine sh .githooks/pre-commit
+fi
+
 npm run lint
 npm run format:check
